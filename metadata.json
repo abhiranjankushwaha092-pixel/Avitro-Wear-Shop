@@ -1,0 +1,6 @@
+{
+  "name": "AVITRO — Wear Your Identity",
+  "description": "Premium streetwear e-commerce and custom printing platform in Hetauda, Nepal with eSewa, Khalti, QR, COD, and end-to-end encryption.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

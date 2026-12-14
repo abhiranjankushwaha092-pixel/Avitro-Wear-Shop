@@ -1,0 +1,492 @@
+{
+  "entities": {
+    "Admin": {
+      "title": "Admin",
+      "description": "Authorized AVITRO administrator account.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 160 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "addedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "displayName", "addedBy", "createdAt"]
+    },
+    "StoreConfig": {
+      "title": "StoreConfig",
+      "description": "Storewide delivery, payment display, SEO, and official admin E2EE public key configuration.",
+      "type": "object",
+      "properties": {
+        "configId": { "type": "string", "maxLength": 64 },
+        "storeName": { "type": "string", "maxLength": 80 },
+        "tagline": { "type": "string", "maxLength": 120 },
+        "location": { "type": "string", "maxLength": 120 },
+        "supportPhone": { "type": "string", "maxLength": 40 },
+        "supportEmail": { "type": "string", "maxLength": 160 },
+        "announcementEn": { "type": "string", "maxLength": 200 },
+        "announcementNe": { "type": "string", "maxLength": 200 },
+        "merchantQrAccountName": { "type": "string", "maxLength": 120 },
+        "merchantQrProvider": { "type": "string", "maxLength": 80 },
+        "merchantQrInstructions": { "type": "string", "maxLength": 400 },
+        "merchantQrImageUrl": { "type": "string", "maxLength": 600 },
+        "merchantQrPayload": { "type": "string", "maxLength": 800 },
+        "adminE2eePubKeyJwk": { "type": "string", "maxLength": 1200 },
+        "adminE2eeFingerprint": { "type": "string", "maxLength": 128 },
+        "hetaudaDeliveryNpr": { "type": "number" },
+        "bagmatiDeliveryNpr": { "type": "number" },
+        "nationwideDeliveryNpr": { "type": "number" },
+        "freeDeliveryThresholdNpr": { "type": "number" },
+        "esewaEnabled": { "type": "boolean" },
+        "khaltiEnabled": { "type": "boolean" },
+        "qrEnabled": { "type": "boolean" },
+        "codEnabled": { "type": "boolean" },
+        "ga4Id": { "type": "string", "maxLength": 40 },
+        "metaPixelId": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["configId", "storeName", "tagline", "location", "hetaudaDeliveryNpr", "bagmatiDeliveryNpr", "nationwideDeliveryNpr", "freeDeliveryThresholdNpr", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Clothing or custom printing product category.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 80 },
+        "nameNe": { "type": "string", "maxLength": 80 },
+        "slug": { "type": "string", "maxLength": 80, "pattern": "^[a-z0-9\\-]+$" },
+        "description": { "type": "string", "maxLength": 300 },
+        "sortOrder": { "type": "number" },
+        "active": { "type": "boolean" }
+      },
+      "required": ["name", "slug", "sortOrder", "active"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "AVITRO product catalog item.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 140 },
+        "slug": { "type": "string", "maxLength": 140, "pattern": "^[a-z0-9\\-]+$" },
+        "categoryId": { "type": "string", "maxLength": 128 },
+        "categoryName": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "basePriceNpr": { "type": "number" },
+        "costPriceNpr": { "type": "number" },
+        "sku": { "type": "string", "maxLength": 64 },
+        "sizes": { "type": "array" },
+        "colors": { "type": "array" },
+        "sizeGuideNote": { "type": "string", "maxLength": 600 },
+        "imageUrl": { "type": "string", "maxLength": 600 },
+        "isPlaceholderImage": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "newArrival": { "type": "boolean" },
+        "bestSeller": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "categoryId", "categoryName", "description", "basePriceNpr", "costPriceNpr", "sku", "sizes", "colors", "active", "createdAt", "updatedAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Verified customer review on a product.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 80 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "maxLength": 1000 },
+        "verifiedPurchase": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "userId", "authorName", "rating", "comment", "verifiedPurchase", "createdAt"]
+    },
+    "InventoryVariant": {
+      "title": "InventoryVariant",
+      "description": "Variation-level stock ledger per product, color, and size.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "maxLength": 128 },
+        "sku": { "type": "string", "maxLength": 80 },
+        "productName": { "type": "string", "maxLength": 140 },
+        "color": { "type": "string", "maxLength": 40 },
+        "size": { "type": "string", "maxLength": 16 },
+        "openingStock": { "type": "number" },
+        "purchases": { "type": "number" },
+        "sales": { "type": "number" },
+        "returnsCount": { "type": "number" },
+        "damagedStock": { "type": "number" },
+        "adjustments": { "type": "number" },
+        "currentStock": { "type": "number" },
+        "lowStockThreshold": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "sku", "productName", "color", "size", "openingStock", "purchases", "sales", "returnsCount", "damagedStock", "adjustments", "currentStock", "lowStockThreshold", "updatedAt"]
+    },
+    "StockMovement": {
+      "title": "StockMovement",
+      "description": "Immutable stock movement audit log entry.",
+      "type": "object",
+      "properties": {
+        "variantId": { "type": "string", "maxLength": 128 },
+        "productId": { "type": "string", "maxLength": 128 },
+        "sku": { "type": "string", "maxLength": 80 },
+        "type": { "type": "string", "enum": ["opening", "purchase", "sale", "return", "damaged", "adjustment"] },
+        "quantityDelta": { "type": "number" },
+        "previousStock": { "type": "number" },
+        "newStock": { "type": "number" },
+        "referenceId": { "type": "string", "maxLength": 128 },
+        "note": { "type": "string", "maxLength": 300 },
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["variantId", "productId", "sku", "type", "quantityDelta", "previousStock", "newStock", "actorUid", "createdAt"]
+    },
+    "UserPublic": {
+      "title": "UserPublic",
+      "description": "Public-safe customer profile metadata.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "displayName": { "type": "string", "maxLength": 100 },
+        "preferredLang": { "type": "string", "enum": ["en", "ne"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "preferredLang", "createdAt", "updatedAt"]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "PII-isolated customer contact and E2EE encrypted saved addresses.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "province": { "type": "string", "maxLength": 60 },
+        "district": { "type": "string", "maxLength": 60 },
+        "municipality": { "type": "string", "maxLength": 80 },
+        "ward": { "type": "string", "maxLength": 20 },
+        "street": { "type": "string", "maxLength": 200 },
+        "encryptedAddressesPayload": { "type": "string", "maxLength": 12000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "E2EEKey": {
+      "title": "E2EEKey",
+      "description": "Published ECDH P-256 public key for end-to-end encryption.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "displayName": { "type": "string", "maxLength": 100 },
+        "role": { "type": "string", "enum": ["customer", "admin"] },
+        "publicKeyJwk": { "type": "string", "maxLength": 1200 },
+        "fingerprint": { "type": "string", "maxLength": 128 },
+        "keyVersion": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "publicKeyJwk", "fingerprint", "keyVersion", "updatedAt"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Promotional discount coupon.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "maxLength": 32 },
+        "discountType": { "type": "string", "enum": ["percent", "fixed"] },
+        "value": { "type": "number" },
+        "minOrderNpr": { "type": "number" },
+        "maxUses": { "type": "number" },
+        "usedCount": { "type": "number" },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "discountType", "value", "minOrderNpr", "maxUses", "usedCount", "active", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order with Nepal payment and delivery tracking.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "maxLength": 64 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "customerPhone": { "type": "string", "maxLength": 30 },
+        "customerEmail": { "type": "string", "maxLength": 160 },
+        "province": { "type": "string", "maxLength": 60 },
+        "district": { "type": "string", "maxLength": 60 },
+        "municipality": { "type": "string", "maxLength": 80 },
+        "ward": { "type": "string", "maxLength": 20 },
+        "street": { "type": "string", "maxLength": 240 },
+        "items": { "type": "array" },
+        "subtotalNpr": { "type": "number" },
+        "discountNpr": { "type": "number" },
+        "couponCode": { "type": "string", "maxLength": 32 },
+        "deliveryChargeNpr": { "type": "number" },
+        "totalNpr": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["esewa", "khalti", "qr", "cod"] },
+        "paymentStatus": { "type": "string", "enum": ["pending", "verification_required", "paid", "failed", "refunded"] },
+        "orderStatus": { "type": "string", "enum": ["Pending Payment", "Payment Verification", "Confirmed", "Processing", "Printing / Production", "Packed", "Shipped", "Delivered", "Cancelled", "Refunded"] },
+        "transactionRef": { "type": "string", "maxLength": 128 },
+        "gatewayFeeNpr": { "type": "number" },
+        "amountReceivedNpr": { "type": "number" },
+        "refundAmountNpr": { "type": "number" },
+        "courierName": { "type": "string", "maxLength": 80 },
+        "courierTrackingRef": { "type": "string", "maxLength": 100 },
+        "deliveryLat": { "type": "number" },
+        "deliveryLng": { "type": "number" },
+        "deliveryLabel": { "type": "string", "maxLength": 200 },
+        "deliveryEtaNote": { "type": "string", "maxLength": 200 },
+        "qrProofNote": { "type": "string", "maxLength": 300 },
+        "encryptedBrief": { "type": "string", "maxLength": 8000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "userId", "customerName", "customerPhone", "customerEmail", "province", "district", "municipality", "ward", "street", "items", "subtotalNpr", "discountNpr", "deliveryChargeNpr", "totalNpr", "paymentMethod", "paymentStatus", "orderStatus", "transactionRef", "gatewayFeeNpr", "amountReceivedNpr", "refundAmountNpr", "createdAt", "updatedAt"]
+    },
+    "OrderTracking": {
+      "title": "OrderTracking",
+      "description": "Non-PII public order status lookup keyed by orderId_phoneLast4.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "maxLength": 64 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "orderStatus": { "type": "string", "maxLength": 64 },
+        "paymentStatus": { "type": "string", "maxLength": 40 },
+        "paymentMethod": { "type": "string", "maxLength": 20 },
+        "totalNpr": { "type": "number" },
+        "courierName": { "type": "string", "maxLength": 80 },
+        "courierTrackingRef": { "type": "string", "maxLength": 100 },
+        "deliveryEtaNote": { "type": "string", "maxLength": 200 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "userId", "orderStatus", "paymentStatus", "paymentMethod", "totalNpr", "updatedAt"]
+    },
+    "CustomPrintRequest": {
+      "title": "CustomPrintRequest",
+      "description": "Custom clothing printing quote request and artwork submission.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "customerPhone": { "type": "string", "maxLength": 30 },
+        "customerEmail": { "type": "string", "maxLength": 160 },
+        "garmentType": { "type": "string", "enum": ["Basic T-shirt", "Oversized T-shirt", "Hoodie", "Jersey"] },
+        "size": { "type": "string", "maxLength": 16 },
+        "color": { "type": "string", "maxLength": 40 },
+        "quantity": { "type": "number" },
+        "printPositions": { "type": "array" },
+        "artworkUrl": { "type": "string", "maxLength": 600 },
+        "artworkFileName": { "type": "string", "maxLength": 200 },
+        "artworkMimeType": { "type": "string", "maxLength": 80 },
+        "artworkSizeBytes": { "type": "number" },
+        "instructions": { "type": "string", "maxLength": 1500 },
+        "encryptedInstructions": { "type": "string", "maxLength": 8000 },
+        "deliveryAddress": { "type": "string", "maxLength": 300 },
+        "status": { "type": "string", "enum": ["Submitted", "Quoted", "Approved", "In Production", "Completed", "Rejected"] },
+        "garmentCostNpr": { "type": "number" },
+        "printingCostNpr": { "type": "number" },
+        "quotedTotalNpr": { "type": "number" },
+        "adminNotes": { "type": "string", "maxLength": 1000 },
+        "linkedOrderId": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "customerName", "customerPhone", "customerEmail", "garmentType", "size", "color", "quantity", "printPositions", "artworkUrl", "artworkFileName", "deliveryAddress", "status", "garmentCostNpr", "printingCostNpr", "quotedTotalNpr", "createdAt", "updatedAt"]
+    },
+    "SupportThread": {
+      "title": "SupportThread",
+      "description": "End-to-end encrypted customer support or quotation thread.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "userName": { "type": "string", "maxLength": 100 },
+        "subject": { "type": "string", "maxLength": 160 },
+        "status": { "type": "string", "enum": ["Open", "Resolved"] },
+        "relatedOrderId": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userName", "subject", "status", "createdAt", "updatedAt"]
+    },
+    "SupportMessage": {
+      "title": "SupportMessage",
+      "description": "Message inside a support thread, encrypted via ECDH P-256 + AES-256-GCM.",
+      "type": "object",
+      "properties": {
+        "threadId": { "type": "string", "maxLength": 128 },
+        "senderUid": { "type": "string", "maxLength": 128 },
+        "senderRole": { "type": "string", "enum": ["customer", "admin"] },
+        "ciphertext": { "type": "string", "maxLength": 16000 },
+        "iv": { "type": "string", "maxLength": 128 },
+        "senderPubKey": { "type": "string", "maxLength": 1200 },
+        "keyFingerprint": { "type": "string", "maxLength": 128 },
+        "plaintext": { "type": "string", "maxLength": 2000 },
+        "isEncrypted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["threadId", "senderUid", "senderRole", "isEncrypted", "createdAt"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Business expense or cost reference entry.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 140 },
+        "category": { "type": "string", "maxLength": 60 },
+        "amountNpr": { "type": "number" },
+        "referenceNote": { "type": "string", "maxLength": 400 },
+        "date": { "type": "string", "maxLength": 20 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "amountNpr", "date", "createdBy", "createdAt"]
+    },
+    "AccountingEntry": {
+      "title": "AccountingEntry",
+      "description": "Cashbook and general ledger journal entry for AVITRO accountancy.",
+      "type": "object",
+      "properties": {
+        "entryDate": { "type": "string", "maxLength": 20 },
+        "entryType": { "type": "string", "enum": ["income", "expense", "asset_transfer", "equity", "liability"] },
+        "account": { "type": "string", "maxLength": 60 },
+        "category": { "type": "string", "maxLength": 60 },
+        "title": { "type": "string", "maxLength": 140 },
+        "counterparty": { "type": "string", "maxLength": 120 },
+        "amountNpr": { "type": "number" },
+        "paymentMode": { "type": "string", "maxLength": 40 },
+        "referenceNo": { "type": "string", "maxLength": 80 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["entryDate", "entryType", "account", "category", "title", "amountNpr", "createdBy", "createdAt"]
+    },
+    "Bill": {
+      "title": "Bill",
+      "description": "POS, walk-in, wholesale, or custom invoice bill generated by AVITRO.",
+      "type": "object",
+      "properties": {
+        "billNo": { "type": "string", "maxLength": 40 },
+        "billDate": { "type": "string", "maxLength": 20 },
+        "sourceType": { "type": "string", "enum": ["pos", "custom", "wholesale", "online"] },
+        "linkedOrderId": { "type": "string", "maxLength": 64 },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "customerPhone": { "type": "string", "maxLength": 30 },
+        "customerAddress": { "type": "string", "maxLength": 240 },
+        "customerPan": { "type": "string", "maxLength": 30 },
+        "items": { "type": "array" },
+        "subtotalNpr": { "type": "number" },
+        "discountNpr": { "type": "number" },
+        "vatEnabled": { "type": "boolean" },
+        "vatAmountNpr": { "type": "number" },
+        "deliveryChargeNpr": { "type": "number" },
+        "totalNpr": { "type": "number" },
+        "paidAmountNpr": { "type": "number" },
+        "dueAmountNpr": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["cash", "esewa", "khalti", "qr", "bank", "credit"] },
+        "paymentStatus": { "type": "string", "enum": ["paid", "partial", "unpaid", "void"] },
+        "deductedStock": { "type": "boolean" },
+        "notes": { "type": "string", "maxLength": 400 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["billNo", "billDate", "sourceType", "customerName", "items", "subtotalNpr", "discountNpr", "vatEnabled", "vatAmountNpr", "deliveryChargeNpr", "totalNpr", "paidAmountNpr", "dueAmountNpr", "paymentMethod", "paymentStatus", "deductedStock", "createdBy", "createdAt", "updatedAt"]
+    },
+    "NewsletterSubscriber": {
+      "title": "NewsletterSubscriber",
+      "description": "Newsletter subscription email.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/Admin" },
+      "description": "Authorized admin records."
+    },
+    "/storeConfig/{configId}": {
+      "schema": { "$ref": "#/entities/StoreConfig" },
+      "description": "Storewide public settings, shipping rates, and admin E2EE public key."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Product categories."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Catalog products."
+    },
+    "/products/{productId}/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Customer product reviews."
+    },
+    "/inventory/{variantId}": {
+      "schema": { "$ref": "#/entities/InventoryVariant" },
+      "description": "Variation-level stock quantities."
+    },
+    "/stockMovements/{movementId}": {
+      "schema": { "$ref": "#/entities/StockMovement" },
+      "description": "Stock movement history."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublic" },
+      "description": "Public-safe user profile."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "PII-isolated customer contact and E2EE encrypted addresses."
+    },
+    "/e2eeKeys/{uid}": {
+      "schema": { "$ref": "#/entities/E2EEKey" },
+      "description": "Published ECDH P-256 public keys for E2EE."
+    },
+    "/coupons/{couponId}": {
+      "schema": { "$ref": "#/entities/Coupon" },
+      "description": "Discount coupons."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders."
+    },
+    "/orderTracking/{trackingKey}": {
+      "schema": { "$ref": "#/entities/OrderTracking" },
+      "description": "Non-PII order status lookup keyed by orderId_phoneLast4."
+    },
+    "/customPrintRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/CustomPrintRequest" },
+      "description": "Custom printing artwork submissions and quotes."
+    },
+    "/supportThreads/{threadId}": {
+      "schema": { "$ref": "#/entities/SupportThread" },
+      "description": "Customer support threads."
+    },
+    "/supportThreads/{threadId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/SupportMessage" },
+      "description": "Encrypted support messages."
+    },
+    "/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "Admin expense ledger."
+    },
+    "/accountingEntries/{entryId}": {
+      "schema": { "$ref": "#/entities/AccountingEntry" },
+      "description": "Admin cashbook and general ledger journal entries."
+    },
+    "/bills/{billId}": {
+      "schema": { "$ref": "#/entities/Bill" },
+      "description": "POS, walk-in, wholesale, and custom invoice bills."
+    },
+    "/newsletter/{subscriberId}": {
+      "schema": { "$ref": "#/entities/NewsletterSubscriber" },
+      "description": "Newsletter subscribers."
+    }
+  }
+}
